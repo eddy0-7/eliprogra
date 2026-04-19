@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para alguien especial 💖</title>
+
+<style>
+body {
+  margin: 0;
+  overflow: hidden;
+  background: linear-gradient(120deg, #ffe6f0, #ffd1e6, #fff0f5);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Fondo */
+.fondo {
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,182,193,0.2), transparent);
+  animation: fondoMove 20s linear infinite;
+}
+
+@keyframes fondoMove {
+  from { transform: translate(0,0); }
+  to { transform: translate(-200px,-200px); }
+}
+
+/* Botón */
+#boton {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 15px 30px;
+  font-size: 22px;
+  border: none;
+  border-radius: 15px;
+  background: #ff4da6;
+  color: white;
+  cursor: pointer;
+  z-index: 100;
+}
+
+/* Cortinas */
+.cortina {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(#b3003b, #800026);
+  z-index: 50;
+  transition: 2s ease;
+}
+
+#izq { left: 0; }
+#der { right: 0; }
+
+/* Snoopy */
+#snoopy {
+  position: absolute;
+  bottom: 10%;
+  left: 12%;
+  width: 45vw;
+  max-width: 300px;
+  opacity: 0;
+  z-index: 10;
+}
+
+/* Ramo */
+#ramo {
+  position: absolute;
+  bottom: 18%;
+  left: 18%;
+  width: 40vw;
+  max-width: 260px;
+  opacity: 0;
+  z-index: 10;
+}
+
+/* CARTA INICIAL (🔥 ENCIMA DE TODO) */
+#cartaInicio {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  width: 80%;
+  max-width: 300px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  color: #c2185b;
+  opacity: 0;
+  transition: all 1s ease;
+  z-index: 200; /* 🔥 CLAVE */
+}
+
+/* CARTA FINAL */
+#cartaFinal {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  width: 80%;
+  max-width: 350px;
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  color: #c2185b;
+  opacity: 0;
+  z-index: 20;
+  transition: 1.5s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="fondo"></div>
+
+<button id="boton">💖 Abrir sorpresa</button>
+
+<div id="izq" class="cortina"></div>
+<div id="der" class="cortina"></div>
+
+<img id="snoopy" src="snoopy.png">
+<img id="ramo" src="ramo.png">
+
+<div id="cartaInicio">
+  Ten este pequeño detalle para ti 💖<br><br>
+  Es simple, pero espero te pueda sacar una sonrisa 😊
+</div>
+
+<div id="cartaFinal">
+  Para ti 💖<br><br>
+  un ramito de tulipanes rosas<br>
+ 
+</div>
+
+<script>
+let boton = document.getElementById("boton");
+let izq = document.getElementById("izq");
+let der = document.getElementById("der");
+let snoopy = document.getElementById("snoopy");
+let ramo = document.getElementById("ramo");
+let cartaInicio = document.getElementById("cartaInicio");
+let cartaFinal = document.getElementById("cartaFinal");
+
+boton.addEventListener("click", () => {
+
+  boton.style.display = "none";
+
+  // 🔥 Mostrar carta inicial (AHORA SÍ SE VE)
+  cartaInicio.style.opacity = 1;
+  cartaInicio.style.transform = "translate(-50%, -50%) scale(1)";
+
+  // Ocultarla
+  setTimeout(() => {
+    cartaInicio.style.opacity = 0;
+  }, 2500);
+
+  // Abrir cortinas
+  setTimeout(() => {
+    izq.style.transform = "translateX(-100%)";
+    der.style.transform = "translateX(100%)";
+  }, 3000);
+
+  // Mostrar Snoopy y ramo
+  setTimeout(() => {
+    snoopy.style.opacity = 1;
+    ramo.style.opacity = 1;
+  }, 4500);
+
+  // Entrega
+  setTimeout(() => {
+    ramo.style.left = "50%";
+    ramo.style.bottom = "25%";
+    ramo.style.transform = "scale(1.2)";
+  }, 6000);
+
+  // Carta final
+  setTimeout(() => {
+    cartaFinal.style.opacity = 1;
+    cartaFinal.style.transform = "translate(-50%, -50%) scale(1)";
+  }, 8000);
+
+});
+</script>
+
+</body>
+</html>
